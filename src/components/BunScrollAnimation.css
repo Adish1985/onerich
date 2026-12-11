@@ -627,23 +627,4 @@
   .bun-scroll-section {
     height: 100svh;
   }
-
-  .bun-copy.bun-copy-one,
-  .bun-copy.bun-copy-two,
-  .bun-copy.bun-copy-three {
-    top: auto;
-    bottom: 7%;
-    left: 5%;
-    right: 5%;
-    width: 90%;
-    transform: none;
-    text-align: center;
-  }
-
-  .bun-copy .bun-copy-line,
-  .bun-copy .bun-copy-title,
-  .bun-copy .bun-copy-description {
-    margin-left: auto;
-    margin-right: auto;
-  }
 }

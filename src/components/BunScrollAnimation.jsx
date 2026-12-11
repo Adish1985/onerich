@@ -8,45 +8,6 @@ gsap.registerPlugin(ScrollTrigger);
 // stops jumping when the phone's address bar hides or shows
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-const bgCanvas = document.createElement("canvas");
-const fgCanvas = document.createElement("canvas");
-
-function drawMobile(ctx, image, width, height) {
-  // blurred background
-  bgCanvas.width = 32;
-  bgCanvas.height = Math.round((32 * height) / width);
-  const bg = bgCanvas.getContext("2d");
-  const s = Math.max(bgCanvas.width / image.width, bgCanvas.height / image.height);
-  bg.drawImage(
-    image,
-    (bgCanvas.width - image.width * s) / 2,
-    (bgCanvas.height - image.height * s) / 2,
-    image.width * s,
-    image.height * s
-  );
-  ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(bgCanvas, 0, 0, width, height);
-
-  // sharp frame with faded top and bottom edges
-  const w = width * 1.35; // bigger number = more zoom
-  const h = (w * image.height) / image.width;
-  fgCanvas.width = Math.round(w * 1.5);
-  fgCanvas.height = Math.round(h * 1.5);
-  const fg = fgCanvas.getContext("2d");
-  fg.drawImage(image, 0, 0, fgCanvas.width, fgCanvas.height);
-
-  const fade = fg.createLinearGradient(0, 0, 0, fgCanvas.height);
-  fade.addColorStop(0, "rgba(0,0,0,0)");
-  fade.addColorStop(0.18, "#000");
-  fade.addColorStop(0.82, "#000");
-  fade.addColorStop(1, "rgba(0,0,0,0)");
-  fg.globalCompositeOperation = "destination-in";
-  fg.fillStyle = fade;
-  fg.fillRect(0, 0, fgCanvas.width, fgCanvas.height);
-
-  ctx.drawImage(fgCanvas, (width - w) / 2, (height - h) * 0.4, w, h);
-}
-
 const TOTAL_FRAMES = 121;
 
 function loadFrame(number) {
@@ -141,10 +102,6 @@ export default function BunScrollAnimation() {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
 
-      if (width < height) {
-        drawMobile(ctx, image, width, height);
-        return;
-      }
       const imageRatio = image.width / image.height;
       const canvasRatio = width / height;
 
