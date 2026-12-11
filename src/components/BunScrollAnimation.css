@@ -1,0 +1,567 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap');
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+.bun-scroll-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #100d0a;
+  isolation: isolate;
+}
+
+.bun-scroll-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.bun-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #100d0a;
+  color: #f5f0e7;
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   TEXT LAYER
+========================================= */
+
+.bun-story-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.bun-copy {
+  position: absolute;
+  top: 50%;
+  visibility: hidden;
+}
+
+.bun-copy-inner {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* =========================================
+   SCENE 1 - CENTER
+========================================= */
+
+.bun-copy-one {
+  left: 50%;
+  width: min(660px, 82%);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+/* =========================================
+   SCENE 2 - LEFT
+========================================= */
+
+.bun-copy-two {
+  left: 9%;
+  width: min(470px, 42%);
+  text-align: left;
+  transform: translateY(-50%);
+}
+
+/* =========================================
+   SCENE 3 - RIGHT
+========================================= */
+
+.bun-copy-three {
+  left: auto;
+  right: 9%;
+  width: min(470px, 42%);
+  text-align: right;
+  transform: translateY(-50%);
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.bun-copy-label {
+  display: inline-block;
+  margin-bottom: 20px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(10px, 0.3vw + 8px, 12px);
+  font-weight: 800;
+  letter-spacing: 3.5px;
+  line-height: 1.6;
+
+  color: #f1c477;
+  text-transform: uppercase;
+
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* =========================================
+   DECORATIVE LINE
+========================================= */
+
+.bun-copy-line {
+  width: 55px;
+  height: 2px;
+  margin: 0 0 23px;
+
+  background: linear-gradient(
+    90deg,
+    #e8b96f,
+    rgba(232, 185, 111, 0.2)
+  );
+
+  box-shadow: 0 0 10px rgba(232, 185, 111, 0.3);
+
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.bun-copy-one .bun-copy-line {
+  margin-left: auto;
+  margin-right: auto;
+  transform-origin: center;
+}
+
+.bun-copy-three .bun-copy-line {
+  margin-left: auto;
+  transform-origin: right center;
+}
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+.bun-copy-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 4vw + 22px, 82px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+
+  color: #fff8ec;
+  max-width: 680px;
+
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  text-wrap: balance;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.bun-copy-description {
+  margin-top: 21px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(14px, 0.4vw + 11px, 17px);
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: 0;
+
+  color: rgba(255, 248, 236, 0.92);
+  max-width: 430px;
+
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.8),
+    0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.bun-copy-title em {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.bun-copy-one .bun-copy-description {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bun-copy-two .bun-copy-description {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.bun-copy-three .bun-copy-description {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* =========================================
+   EXPLORE BUTTON
+========================================= */
+
+.bun-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin-top: 29px;
+  padding: 14px 26px;
+
+  border: 1px solid #e8b96f;
+  border-radius: 999px;
+
+  background: transparent;
+  color: #f1c477;
+
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+
+  text-decoration: none;
+  pointer-events: auto;
+
+  transition: all 0.35s ease;
+}
+
+.bun-explore span {
+  font-size: 17px;
+  transition: transform 0.35s ease;
+}
+
+.bun-explore:hover {
+  background: #e8b96f;
+  color: #102a40;
+  gap: 25px;
+}
+
+.bun-explore:hover span {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   BLUE + GOLD GRADIENT TEXT
+========================================= */
+
+.bun-copy-label,
+.bun-copy-title,
+.bun-copy-description {
+  background-image: linear-gradient(100deg, var(--bun-from) 0%, var(--bun-mid) 30%, var(--bun-to) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none; /* text-shadow muddies gradient text */
+}
+
+.bun-copy-label,
+.bun-copy-title {
+  --bun-from: #ffe9a8;
+  --bun-mid: #ffc94d;
+  --bun-to: #5b8cff; /* blue shade */
+}
+
+.bun-copy-title {
+  padding-bottom: 0.1em; /* keeps letters like g, y from being cut */
+}
+
+/* lighter shades so small text stays readable */
+.bun-copy-description {
+  --bun-from: #ffffff;
+  --bun-mid: #fff0c9;
+  --bun-to: #b4c9ff;
+}
+
+.bun-copy {
+  isolation: isolate;
+}
+
+.bun-copy-label,
+.bun-explore {
+  text-shadow: 0 1px 8px rgba(5, 14, 40, 0.95);
+}
+
+.bun-explore {
+  background: rgba(6, 14, 38, 0.65);
+  box-shadow: 0 8px 22px rgba(5, 14, 40, 0.55);
+}
+
+.bun-copy-label {
+  text-shadow: none;
+}
+
+/* =========================================
+   CLIP REVEAL MASK ANIMATIONS
+========================================= */
+
+/* mask opens upwards while the text slides up (centre scene) */
+@keyframes bunMaskUp {
+  from {
+    clip-path: inset(0 -100px 100% -100px);
+    transform: translateY(100%);
+  }
+  to {
+    clip-path: inset(-100px -100px -100px -100px);
+    transform: translateY(0);
+  }
+}
+
+/* mask wipes left to right (left scene) */
+@keyframes bunMaskRight {
+  from { clip-path: inset(-100px 100% -100px -100px); }
+  to   { clip-path: inset(-100px -100px -100px -100px); }
+}
+
+/* mask wipes right to left (right scene) */
+@keyframes bunMaskLeft {
+  from { clip-path: inset(-100px -100px -100px 100%); }
+  to   { clip-path: inset(-100px -100px -100px -100px); }
+}
+
+.bun-copy-one   { --bun-reveal: bunMaskUp; }
+.bun-copy-two   { --bun-reveal: bunMaskRight; }
+.bun-copy-three { --bun-reveal: bunMaskLeft; }
+
+.bun-copy[style*="visibility: visible"] :is(.bun-copy-label, .bun-copy-title, .bun-copy-description, .bun-explore) {
+  animation: var(--bun-reveal) 1.1s cubic-bezier(0.77, 0, 0.18, 1) both;
+}
+
+.bun-copy[style*="visibility: visible"] .bun-copy-title       { animation-delay: 0.15s; }
+.bun-copy[style*="visibility: visible"] .bun-copy-description { animation-delay: 0.4s; }
+.bun-copy[style*="visibility: visible"] .bun-explore          { animation-delay: 0.6s; }
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) and (min-width: 769px) {
+
+  .bun-copy-two {
+    left: 6%;
+    width: 43%;
+  }
+
+  .bun-copy-three {
+    right: 6%;
+    width: 43%;
+  }
+
+  .bun-copy-description {
+    max-width: 340px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .bun-scroll-section {
+    min-height: 560px;
+  }
+
+  .bun-copy-one {
+    top: 22%;
+    left: 50%;
+    width: 88%;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .bun-copy-two {
+    top: auto;
+    bottom: 10%;
+    left: 5%;
+    width: 85%;
+    text-align: left;
+    transform: none;
+  }
+
+  .bun-copy-three {
+    top: 22%;
+    right: 5%;
+    width: 85%;
+    text-align: right;
+    transform: translateY(-50%);
+  }
+
+  .bun-copy-label {
+    margin-bottom: 13px;
+  }
+
+  .bun-copy-line {
+    width: 40px;
+    margin-bottom: 16px;
+  }
+
+  .bun-copy-description {
+    max-width: 310px;
+    margin-top: 14px;
+  }
+
+  .bun-copy-two .bun-copy-description {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .bun-copy-three .bun-copy-description {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .bun-explore {
+    margin-top: 19px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .bun-copy-one {
+    top: 22%;
+    width: 90%;
+  }
+
+  .bun-copy-two {
+    bottom: 9%;
+    left: 5%;
+    width: 87%;
+  }
+
+  .bun-copy-three {
+    right: 5%;
+    width: 87%;
+  }
+
+  .bun-copy-description {
+    max-width: 260px;
+  }
+
+  .bun-copy-line {
+    width: 34px;
+    margin-bottom: 13px;
+  }
+
+  .bun-explore {
+    margin-top: 16px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+  .bun-copy-two {
+    bottom: 8%;
+    left: 4%;
+    width: 90%;
+  }
+
+  .bun-copy-three {
+    right: 4%;
+    width: 90%;
+  }
+
+  .bun-copy-description {
+    max-width: 235px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .bun-copy-label,
+  .bun-copy-title,
+  .bun-copy-description,
+  .bun-explore {
+    animation: none !important;
+    clip-path: none;
+  }
+}
+
+/* =========================================
+   NO BOX BEHIND TEXT - shadow follows letters only
+========================================= */
+
+.bun-copy,
+.bun-copy-inner,
+.bun-copy-title,
+.bun-copy-description {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.bun-copy::before,
+.bun-copy::after,
+.bun-copy-inner::before,
+.bun-copy-inner::after {
+  display: none !important;
+}
+
+.bun-copy-inner {
+  filter:
+    drop-shadow(0 2px 2px rgba(6, 14, 45, 0.95))
+    drop-shadow(0 4px 12px rgba(6, 14, 45, 0.75));
+}
+
+/* =========================================
+   HEADING ALIGNMENT
+========================================= */
+
+.bun-copy-two,
+.bun-copy-three {
+  width: min(720px, 48%);
+}
+
+.bun-copy-title {
+  font-size: clamp(32px, min(3.4vw, 7.5vh), 64px);
+  line-height: 1.15;
+  max-width: 12em;
+}
+
+.bun-copy-one .bun-copy-title {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bun-copy-three .bun-copy-title {
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .bun-copy-two,
+  .bun-copy-three {
+    width: 90%;
+  }
+
+  .bun-copy-title {
+    font-size: clamp(26px, 7.5vw, 44px);
+  }
+}

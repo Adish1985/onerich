@@ -1,0 +1,772 @@
+@import url("https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Oswald:wght@400;500;600&display=swap");
+
+/* ===== Onerich About (scoped) ===== */
+
+section.onerich-about {
+  --ob-ink: #071626;
+  --ob-gold: #d7ad52;
+  --ob-gold-light: #f1c778;
+  --ob-cream: #fff8ec;
+  --ob-muted: rgba(255, 248, 236, 0.68);
+  --ob-line: rgba(255, 248, 236, 0.14);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 110px 0 calc(var(--ob-sh) + 32px);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ob-cream);
+  text-align: left;
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--ob-ink);
+  background-image:
+    radial-gradient(ellipse at 85% 15%, rgba(215, 173, 82, 0.12), transparent 42%),
+    radial-gradient(ellipse at 5% 95%, rgba(215, 173, 82, 0.07), transparent 45%),
+    linear-gradient(155deg, #071626 0%, #0c2032 55%, #071626 100%);
+}
+
+/* ===== Milk splash ending ===== */
+section.onerich-about { --ob-sh: clamp(90px, 13.9vw, 220px); }
+
+.onerich-about::after {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: var(--ob-sh);
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%20200'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23fff'%20d='M0%20138C25%20112%2055%20108%2080%20128S125%20168%20165%20160S215%20112%20255%20116S300%20158%20345%20156C385%20154%20395%20128%20425%20128C450%20128%20455%20146%20480%20142C515%20136%20530%20112%20530%2084C530%2070%20515%2064%20515%2050C515%2036%20527%2028%20539%2031C555%2035%20556%2052%20553%2068C550%2092%20560%20112%20580%20112C602%20112%20600%2078%20625%2074C650%2072%20650%20100%20668%20112C695%20130%20720%2096%20755%20100C790%20104%20790%20142%20830%20148C875%20154%20885%20118%20925%20112C955%20108%20965%20126%20990%20122C1020%20117%201015%2082%201042%2080C1070%2080%201062%20126%201095%20142C1135%20162%201175%20128%201215%20124C1260%20120%201275%20156%201320%20154C1375%20152%201390%2096%201440%2092V200H0Z'/%3E%3Cg%20fill='%23fff'%3E%3Ccircle%20cx='492'%20cy='88'%20r='11'/%3E%3Ccircle%20cx='578'%20cy='58'%20r='7'/%3E%3Ccircle%20cx='600'%20cy='32'%20r='4'/%3E%3Ccircle%20cx='692'%20cy='76'%20r='9'/%3E%3Ccircle%20cx='215'%20cy='92'%20r='7'/%3E%3Ccircle%20cx='1012'%20cy='48'%20r='8'/%3E%3Ccircle%20cx='1078'%20cy='62'%20r='5'/%3E%3Ccircle%20cx='1292'%20cy='112'%20r='6'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+/* keep the drops round on phones */
+@media (max-width: 650px) {
+  .onerich-about::after { background-size: 170% 100%; }
+}
+
+.onerich-about *,
+.onerich-about *::before,
+.onerich-about *::after {
+  box-sizing: border-box;
+}
+
+.onerich-about h2,
+.onerich-about h3,
+.onerich-about p {
+  margin: 0;
+  padding: 0;
+}
+
+.onerich-about .ob-container {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ---------- Hero title ---------- */
+
+.onerich-about .ob-hero {
+  margin-bottom: 72px;
+  text-align: center;
+}
+
+.onerich-about .ob-hero-title {
+  margin: 0;
+  font-family: 'Kaushan Script', 'Playfair Display', cursive;
+  font-size: clamp(52px, 7vw, 92px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ob-cream);
+}
+
+.onerich-about .ob-hero-title::after {
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 3px;
+  background: var(--ob-gold);
+  content: '';
+}
+
+/* ---------- Main ---------- */
+
+.onerich-about .ob-main {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 72px;
+  align-items: center;
+}
+
+/* ---------- Chef visual (free-standing) ---------- */
+
+.onerich-about .ob-visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.onerich-about .ob-visual::before {
+  position: absolute;
+  inset: 12% 8% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(215, 173, 82, 0.16), transparent 68%);
+  content: '';
+  pointer-events: none;
+}
+
+.onerich-about .ob-bakery-image {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 580px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.onerich-about .ob-badge {
+  position: absolute;
+  z-index: 3;
+  right: -8px;
+  bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 22px;
+  border-radius: 10px;
+  background: rgba(7, 22, 38, 0.84);
+  color: var(--ob-cream);
+  border: 1px solid rgba(215, 173, 82, 0.34);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+.onerich-about .ob-badge-top {
+  right: auto;
+  bottom: auto;
+  left: -8px;
+  top: 60px;
+}
+
+.onerich-about .ob-badge strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.onerich-about .ob-badge span {
+  font-size: 14px;
+  color: var(--ob-gold-light);
+}
+
+/* ---------- Copy ---------- */
+
+.onerich-about .ob-copy {
+  min-width: 0;
+}
+
+.onerich-about .ob-tag {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(215, 173, 82, 0.1);
+  border: 1px solid rgba(215, 173, 82, 0.38);
+  color: var(--ob-gold-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.onerich-about .ob-title {
+  margin-bottom: 8px;
+  font-family: 'Kaushan Script', 'Playfair Display', cursive;
+  font-size: clamp(40px, 4.6vw, 60px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.04;
+  color: var(--ob-cream);
+}
+
+.onerich-about .ob-subtitle {
+  margin-bottom: 22px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ob-gold-light);
+}
+
+.onerich-about .ob-text {
+  max-width: 540px;
+  margin-bottom: 16px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ob-muted);
+}
+
+/* Owner signature */
+
+.onerich-about .ob-owner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.onerich-about .ob-owner-line {
+  width: 44px;
+  height: 2px;
+  background: var(--ob-gold);
+  border-radius: 2px;
+}
+
+.onerich-about .ob-owner-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  color: var(--ob-cream);
+}
+
+.onerich-about .ob-owner-role {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--ob-muted);
+}
+
+/* Buttons */
+
+.onerich-about .ob-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.onerich-about .ob-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.onerich-about .ob-btn-primary {
+  background: var(--ob-gold);
+  color: #172131;
+}
+
+.onerich-about .ob-btn-primary:hover {
+  background: var(--ob-gold-light);
+  transform: translateY(-2px);
+}
+
+.onerich-about .ob-btn-ghost {
+  color: var(--ob-cream);
+  border: 1px solid rgba(255, 248, 236, 0.34);
+}
+
+.onerich-about .ob-btn-ghost:hover {
+  border-color: var(--ob-gold);
+  background: rgba(215, 173, 82, 0.08);
+  color: var(--ob-gold-light);
+}
+
+.onerich-about .ob-btn:focus-visible {
+  outline: 3px solid var(--ob-gold-light);
+  outline-offset: 3px;
+}
+
+/* ---------- Stats ---------- */
+
+.onerich-about .ob-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 10px;
+  border-top: 1px solid var(--ob-line);
+  border-bottom: 1px solid var(--ob-line);
+}
+
+.onerich-about .ob-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 12px;
+}
+
+.onerich-about .ob-stat + .ob-stat {
+  border-left: 1px solid var(--ob-line);
+}
+
+.onerich-about .ob-stat strong {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  color: var(--ob-cream);
+}
+
+.onerich-about .ob-stat span {
+  font-size: 15px;
+  color: var(--ob-gold-light);
+}
+
+/* ---------- Features ---------- */
+
+.onerich-about .ob-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.onerich-about .ob-card {
+  padding: 32px 28px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(255, 248, 236, 0.055), rgba(7, 22, 38, 0.82));
+  border: 1px solid var(--ob-line);
+  color: var(--ob-cream);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.onerich-about .ob-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: rgba(215, 173, 82, 0.12);
+  color: var(--ob-gold-light);
+}
+
+.onerich-about .ob-icon svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.onerich-about .ob-card h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ob-cream);
+}
+
+.onerich-about .ob-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ob-muted);
+}
+
+/* ===== Bestsellers ===== */
+
+.onerich-about .ob-packages {
+  width: 100%;
+  margin-top: 120px;
+  margin-left: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.onerich-about .ob-pk-head {
+  width: 100%;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.onerich-about .ob-pk-title {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ob-cream);
+}
+
+.onerich-about .ob-pk-title::after {
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 4px;
+  background: var(--ob-gold);
+  content: '';
+}
+
+.onerich-about .ob-pk-lead {
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--ob-muted);
+}
+
+.onerich-about .ob-pk-arrows {
+  display: none;
+}
+
+/* scroll row */
+.onerich-about .ob-pk-grid {
+  display: flex;
+  gap: 22px;
+  margin-top: 56px;
+  padding: 8px 0 16px;
+  scroll-padding-left: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.onerich-about .ob-pk-grid::-webkit-scrollbar { display: none; }
+
+.onerich-about .ob-pk-grid.is-dragging { cursor: grabbing; user-select: none; }
+.onerich-about .ob-pk-grid.is-dragging .ob-pk-card { cursor: grabbing; pointer-events: none; }
+
+.onerich-about .ob-pk-track {
+  position: relative;
+  width: min(1200px, calc(100% - 48px));
+  height: 4px;
+  margin: 8px auto 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 248, 236, 0.14);
+}
+
+.onerich-about .ob-pk-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ob-gold);
+  will-change: transform;
+}
+
+/* card */
+.onerich-about .ob-pk-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 clamp(250px, 21vw, 305px);
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  color: #071626;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  outline: none;
+  contain: layout paint;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.3s ease;
+}
+
+.onerich-about .ob-pk-card:hover,
+.onerich-about .ob-pk-card:focus-visible { transform: translateY(-8px); }
+
+.onerich-about .ob-pk-card:focus-visible {
+  outline: 3px solid var(--ob-gold-light);
+  outline-offset: 3px;
+}
+
+.onerich-about .ob-pk-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--c), 0 22px 40px -8px var(--c);
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.onerich-about .ob-pk-card:hover::after,
+.onerich-about .ob-pk-card:focus-visible::after,
+.onerich-about .ob-pk-card.is-back::after { opacity: 0.9; }
+
+.onerich-about .ob-pk-media {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  margin: 12px 12px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.onerich-about .ob-pk-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: 6%;
+  object-fit: contain;
+  user-select: none;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.onerich-about .ob-pk-front { opacity: 1; }
+.onerich-about .ob-pk-back { opacity: 0; }
+
+.onerich-about .ob-pk-card:hover .ob-pk-front,
+.onerich-about .ob-pk-card.is-back .ob-pk-front { opacity: 0; }
+
+.onerich-about .ob-pk-card:hover .ob-pk-back,
+.onerich-about .ob-pk-card.is-back .ob-pk-back { opacity: 1; }
+
+.onerich-about .ob-pk-card:hover .ob-pk-img,
+.onerich-about .ob-pk-card.is-back .ob-pk-img { transform: scale(1.06); }
+
+.onerich-about .ob-pk-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inset: 10%;
+  width: auto;
+  height: auto;
+  border: 2px dashed rgba(7, 22, 38, 0.25);
+  border-radius: 12px;
+  font-size: 12px;
+  text-align: center;
+  color: rgba(7, 22, 38, 0.55);
+}
+
+.onerich-about .ob-pk-badge {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.onerich-about .ob-pk-info {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 16px 18px 22px;
+}
+
+.onerich-about .ob-pk-info::before {
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  background: var(--c);
+  content: '';
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.onerich-about .ob-pk-card:hover .ob-pk-info::before,
+.onerich-about .ob-pk-card.is-back .ob-pk-info::before { transform: scaleX(2.2); }
+
+.onerich-about .ob-pk-name {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--c);
+}
+
+.onerich-about .ob-pk-desc {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(7, 22, 38, 0.68);
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1000px) {
+  section.onerich-about {
+    padding: 90px 0 calc(var(--ob-sh) + 32px);
+  }
+
+  .onerich-about .ob-hero { margin-bottom: 48px; }
+
+  .onerich-about .ob-main {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .onerich-about .ob-bakery-image { height: 480px; }
+
+  .onerich-about .ob-features {
+    grid-template-columns: 1fr;
+  }
+
+  .onerich-about .ob-stats {
+    margin-top: 64px;
+  }
+
+  .onerich-about .ob-pk-card { flex-basis: 260px; }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  .onerich-about .ob-pk-grid { gap: 16px; padding-right: 16px; padding-left: 16px; }
+  .onerich-about .ob-pk-card { flex-basis: 70vw; }
+}
+
+@media (max-width: 560px) {
+  section.onerich-about {
+    padding: 72px 0 calc(var(--ob-sh) + 24px);
+  }
+
+  .onerich-about .ob-container {
+    width: calc(100% - 32px);
+  }
+
+  .onerich-about .ob-hero { margin-bottom: 36px; }
+
+  .onerich-about .ob-main {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .onerich-about .ob-visual {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .onerich-about .ob-bakery-image {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    object-position: left top;
+  }
+
+  .onerich-about .ob-tag {
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .onerich-about .ob-title {
+    font-size: clamp(30px, 8.5vw, 38px);
+  }
+
+  .onerich-about .ob-subtitle {
+    margin-bottom: 14px;
+    font-size: clamp(15px, 4.4vw, 18px);
+    line-height: 1.35;
+  }
+
+  .onerich-about .ob-text {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .onerich-about .ob-actions {
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .onerich-about .ob-btn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .onerich-about .ob-stats {
+    margin-top: 36px;
+  }
+
+  .onerich-about .ob-badge {
+    right: 0;
+    bottom: 40px;
+    padding: 12px 16px;
+  }
+
+  .onerich-about .ob-badge-top {
+    left: 0;
+    top: 20px;
+  }
+
+  .onerich-about .ob-text {
+    font-size: 16px;
+  }
+
+  .onerich-about .ob-title {
+    font-size: clamp(40px, 11vw, 56px);
+    letter-spacing: 0;
+  }
+
+  .onerich-about .ob-btn {
+    width: 100%;
+  }
+
+  .onerich-about .ob-stat span {
+    font-size: 13px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onerich-about .ob-pk-card,
+  .onerich-about .ob-pk-img { transition-duration: 0.01ms !important; }
+}
+
+/* ===== Increase Package Section Width ===== */
+
+.onerich-about .ob-packages {
+  width: calc(100vw - 64px);
+  margin-left: calc(50% - 50vw + 32px);
+}
+
+/* Package cards scrolling area */
+.onerich-about .ob-pk-grid {
+  width: 100%;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+/* Mobile responsive width */
+@media (max-width: 600px) {
+  .onerich-about .ob-packages {
+    width: calc(100vw - 24px);
+    margin-left: calc(50% - 50vw + 12px);
+  }
+
+  .onerich-about .ob-pk-grid {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

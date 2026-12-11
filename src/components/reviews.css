@@ -1,0 +1,1269 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter+Tight:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Kalam:wght@300;400&display=swap");
+
+/* ===== Onerich Reviews: dark panel, cards scattered around a hero bun =====
+   Everything inside the panel is sized in "cqw" (1cqw = 1% of the panel width)
+   so the layout keeps its proportions on any desktop width.
+   Below 900px it switches to a stacked layout with a swipeable card row. */
+
+section.onerich-reviews {
+  --gold: #d9b25a;
+  --gold-soft: rgba(217, 178, 90, 0.4);
+  --navy-card: rgba(6, 22, 46, 0.82);
+  --line: rgba(255, 255, 255, 0.12);
+  --muted: #b3bfd1;
+  --f-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 90px 0 0;
+  overflow: hidden;
+  color: #ffffff;
+  text-align: left;
+  font-family: var(--f-sans);
+  background: linear-gradient(160deg, #0b2243 0%, #081b36 55%, #061528 100%);
+}
+
+.onerich-reviews *,
+.onerich-reviews *::before,
+.onerich-reviews *::after {
+  box-sizing: border-box;
+}
+
+.onerich-reviews h2,
+.onerich-reviews h3,
+.onerich-reviews p {
+  margin: 0;
+  padding: 0;
+}
+
+.onerich-reviews .or-container {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ---------- The big rounded panel ---------- */
+
+.onerich-reviews .or-panel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1014 / 703;
+  container-type: inline-size;
+}
+
+/* ---------- Warm glows ---------- */
+
+.onerich-reviews .or-glow {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(5cqw);
+}
+
+.onerich-reviews .or-glow-l {
+  left: -9cqw;
+  top: 12cqw;
+  width: 26cqw;
+  height: 30cqw;
+  background: #1d4f91;
+  opacity: 0.45;
+  animation: or-drift-l 12s ease-in-out infinite alternate;
+}
+
+.onerich-reviews .or-glow-r {
+  right: -8cqw;
+  top: 22cqw;
+  width: 22cqw;
+  height: 28cqw;
+  background: #d9b25a;
+  opacity: 0.16;
+  animation: or-drift-r 14s ease-in-out infinite alternate;
+}
+
+.onerich-reviews .or-glow-c {
+  left: 50%;
+  bottom: -14cqw;
+  width: 50cqw;
+  height: 26cqw;
+  transform: translateX(-50%);
+  background: #1d4f91;
+  opacity: 0.4;
+}
+
+@keyframes or-drift-l {
+  to { transform: translate(2cqw, 3cqw) scale(1.08); }
+}
+
+@keyframes or-drift-r {
+  to { transform: translate(-2cqw, -2cqw) scale(1.1); }
+}
+
+/* ---------- Top-left label ---------- */
+
+.onerich-reviews .or-tag {
+  position: absolute;
+  z-index: 4;
+  left: 4.8cqw;
+  top: 4.2cqw;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7cqw 1.7cqw;
+  border-radius: 999px;
+  border: 1px solid var(--gold-soft);
+  background: rgba(217, 178, 90, 0.08);
+  font-size: max(12px, 1.15cqw);
+  font-weight: 500;
+  color: var(--gold);
+}
+
+/* ---------- Headline ---------- */
+
+.onerich-reviews .or-title {
+  position: absolute;
+  z-index: 4;
+  right: 4.6cqw;
+  top: 3.6cqw;
+  text-align: right;
+  font-family: var(--f-sans);
+  font-size: 6.4cqw;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+.onerich-reviews .or-title em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+}
+
+/* ---------- Score ---------- */
+
+.onerich-reviews .or-score {
+  position: absolute;
+  z-index: 4;
+  left: 4.8cqw;
+  top: 11.5cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+
+.onerich-reviews .or-score strong {
+  font-family: var(--f-sans);
+  font-size: 4.2cqw;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.onerich-reviews .or-score span {
+  display: block;
+  margin-top: 0.5cqw;
+  font-size: max(11px, 0.95cqw);
+  color: var(--muted);
+}
+
+/* ---------- Hero bun ---------- */
+
+.onerich-reviews .or-hero {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -0.6cqw;
+  width: 49cqw;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2cqw 3cqw rgba(0, 0, 0, 0.45));
+}
+
+.onerich-reviews .or-hero img,
+.onerich-reviews .or-bun {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  animation: or-hero-float 6s ease-in-out infinite;
+}
+
+.onerich-reviews .or-bun {
+  overflow: visible;
+}
+
+.onerich-reviews .or-steam {
+  animation: or-steam 4.5s ease-in-out infinite;
+}
+
+@keyframes or-hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2cqw); }
+}
+
+@keyframes or-steam {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-14px); opacity: 0.55; }
+}
+
+/* shown only until you add /hero-bread.png */
+.onerich-reviews .or-hero-empty {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 500 / 300;
+  padding-bottom: 3cqw;
+  /* border: 2px dashed var(--gold-soft); */
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  font-size: max(11px, 1cqw);
+  color: var(--gold);
+}
+
+/* ---------- Stars ---------- */
+
+.onerich-reviews .or-stars {
+  display: flex;
+  gap: 0.35cqw;
+}
+
+.onerich-reviews .or-star {
+  width: max(11px, 1cqw);
+  height: max(11px, 1cqw);
+  fill: rgba(255, 255, 255, 0.18);
+}
+
+.onerich-reviews .or-star.is-on {
+  fill: var(--gold);
+}
+
+.onerich-reviews .or-score .or-star {
+  width: 1.5cqw;
+  height: 1.5cqw;
+}
+
+/* ---------- Review cards ---------- */
+
+.onerich-reviews .or-cards {
+  display: contents;
+}
+
+.onerich-reviews .or-card {
+  position: absolute;
+  z-index: 3;
+  width: 22.5cqw;
+  opacity: 0;
+  transform: translateY(2cqw);
+  transition:
+    opacity 0.8s ease calc(0.35s + var(--i) * 0.12s),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.35s + var(--i) * 0.12s);
+}
+
+.onerich-reviews .or-panel.is-in .or-card {
+  opacity: 1;
+  transform: none;
+}
+
+/* positions (measured from the reference layout) */
+.onerich-reviews .or-pos-a { left: 9cqw;    top: 24cqw; }  /* left-middle  */
+.onerich-reviews .or-pos-b { left: 38.8cqw; top: 20cqw; }  /* top-centre   */
+.onerich-reviews .or-pos-c { left: 68.5cqw; top: 24cqw; }  /* right-middle */
+.onerich-reviews .or-pos-d { left: 3cqw;    top: 48cqw; }  /* bottom-left  */
+.onerich-reviews .or-pos-e { left: 74.5cqw; top: 48cqw; }  /* bottom-right */
+.onerich-reviews .or-pos-f { left: 38.8cqw; top: 46cqw; }  /* centre */
+
+.onerich-reviews .or-card-float {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+  padding: 1.5cqw 1.6cqw 1.6cqw;
+  border-radius: 1.8cqw;
+  background: var(--navy-card);
+  border: 1px solid var(--line);
+  box-shadow: 0 1.4cqw 3cqw rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: or-card-bob 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.3s);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.onerich-reviews .or-card-float:hover {
+  border-color: var(--gold-soft);
+  background: rgba(8, 28, 58, 0.95);
+}
+
+@keyframes or-card-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.7cqw); }
+}
+
+.onerich-reviews .or-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+}
+
+.onerich-reviews .or-avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8cqw;
+  height: 2.8cqw;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--gold);
+}
+
+.onerich-reviews .or-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.onerich-reviews .or-avatar b {
+  font-size: max(13px, 1.3cqw);
+  font-weight: 600;
+  color: #0a1f3d;
+}
+
+.onerich-reviews .or-name {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: max(15px, 1.5cqw);
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.onerich-reviews .or-role {
+  margin-top: 1px;
+  font-size: max(11px, 0.9cqw);
+  color: var(--gold);
+}
+
+.onerich-reviews .or-text {
+  font-size: max(12px, 1.05cqw);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Tablet / mobile: stacked layout ---------- */
+
+@media (max-width: 900px) {
+  section.onerich-reviews {
+    padding: 56px 0 0;
+  }
+
+  .onerich-reviews .or-container {
+    width: calc(100% - 24px);
+  }
+
+  .onerich-reviews .or-panel {
+    aspect-ratio: auto;
+    container-type: normal;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 0 36px;
+  }
+
+  .onerich-reviews .or-glow-l {
+    left: -80px;
+    top: 120px;
+    width: 220px;
+    height: 260px;
+    filter: blur(50px);
+  }
+
+  .onerich-reviews .or-glow-r {
+    right: -80px;
+    top: 260px;
+    width: 200px;
+    height: 240px;
+    filter: blur(50px);
+  }
+
+  .onerich-reviews .or-glow-c {
+    display: none;
+  }
+
+  .onerich-reviews .or-tag,
+  .onerich-reviews .or-title,
+  .onerich-reviews .or-score,
+  .onerich-reviews .or-hero {
+    position: relative;
+    inset: auto;
+  }
+
+  .onerich-reviews .or-tag {
+    align-self: flex-start;
+    margin-left: 22px;
+    padding: 7px 16px;
+    font-size: 14px;
+  }
+
+  .onerich-reviews .or-title {
+    padding: 0 22px;
+    margin-top: 22px;
+    text-align: left;
+    font-size: clamp(40px, 11vw, 64px);
+  }
+
+  .onerich-reviews .or-score {
+    padding: 0 22px;
+    margin-top: 20px;
+    gap: 14px;
+  }
+
+  .onerich-reviews .or-score strong {
+    font-size: 40px;
+  }
+
+  .onerich-reviews .or-score span {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+
+  .onerich-reviews .or-score .or-star {
+    width: 16px;
+    height: 16px;
+  }
+
+  .onerich-reviews .or-stars {
+    gap: 4px;
+  }
+
+  .onerich-reviews .or-star {
+    width: 14px;
+    height: 14px;
+  }
+
+  .onerich-reviews .or-hero {
+    width: min(78%, 380px);
+    margin: 10px auto -26px;
+    transform: none;
+    left: auto;
+    bottom: auto;
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
+  }
+
+  @keyframes or-hero-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .onerich-reviews .or-cards {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 0 22px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .onerich-reviews .or-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .onerich-reviews .or-card {
+    position: relative;
+    inset: auto;
+    flex: 0 0 min(80%, 320px);
+    width: auto;
+    scroll-snap-align: center;
+  }
+
+  .onerich-reviews .or-card-float {
+    height: 100%;
+    gap: 12px;
+    padding: 18px 18px 20px;
+    border-radius: 20px;
+    animation: none;
+  }
+
+  .onerich-reviews .or-card-head {
+    gap: 12px;
+  }
+
+  .onerich-reviews .or-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .onerich-reviews .or-avatar b {
+    font-size: 17px;
+  }
+
+  .onerich-reviews .or-name {
+    font-size: 15px;
+  }
+
+  .onerich-reviews .or-role {
+    font-size: 12.5px;
+  }
+
+  .onerich-reviews .or-text {
+    font-size: 14px;
+  }
+}
+
+/* ---------- Respect reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .onerich-reviews *,
+  .onerich-reviews *::before {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ===== Onerich Special Note (original design, scaled down) =====
+   Every size is in "cqw" (1cqw = 1% of the stage width), so shrinking
+   .sn-container shrinks the whole design in proportion. */
+
+section.onerich-note {
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4.5vw 0 4.5vw;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1c1c1c;
+  text-align: left;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.onerich-note *,
+.onerich-note *::before,
+.onerich-note *::after {
+  box-sizing: border-box;
+}
+
+.onerich-note h2,
+.onerich-note p,
+.onerich-note figure {
+  margin: 0;
+  padding: 0;
+}
+
+/* change this width to make the whole section bigger or smaller */
+.onerich-note .sn-container {
+  width: 58%;
+  max-width: 940px;
+  margin: 0 auto;
+}
+
+.onerich-note .sn-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1642 / 630;
+  container-type: inline-size;
+}
+
+.onerich-note .sn-blob {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  bottom: 0;
+  width: 22cqw;
+  height: 31cqw;
+  border-radius: 9.1cqw 0 0 2.4cqw;
+  background: #fddd5b;
+  opacity: 0;
+  transform: translateX(-3cqw);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.onerich-note .sn-panel-svg {
+  position: absolute;
+  z-index: 1;
+  left: 26.2cqw;
+  top: 0;
+  width: 73.8cqw;
+  height: 38.4cqw;
+  fill: #fddd5b;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.1s;
+}
+
+.onerich-note .sn-photo {
+  position: absolute;
+  z-index: 3;
+  left: 0.4cqw;
+  top: -5.5cqw;
+  width: 27.4cqw;
+  height: 50.5cqw;
+  filter: drop-shadow(-1.3cqw 1.4cqw 2cqw rgba(0, 0, 0, 0.28));
+  opacity: 0;
+  transform: translateY(3cqw);
+  transition: opacity 0.9s ease 0.2s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.onerich-note .sn-photo-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #dfe7f2;
+  border-radius: 0 9.1cqw 2.4cqw 2.4cqw;
+  transform: skewX(-13deg);
+  transform-origin: 0 100%;
+}
+
+.onerich-note .sn-photo-clip img,
+.onerich-note .sn-photo-empty {
+  display: block;
+  width: 40cqw;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: skewX(13deg);
+  transform-origin: 0 100%;
+}
+
+.onerich-note .sn-content {
+  position: absolute;
+  z-index: 2;
+  left: 49.9cqw;
+  top: 8.7cqw;
+  width: 43.5cqw;
+}
+
+.onerich-note .sn-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 1.3cqw;
+  margin-bottom: 2.2cqw;
+  font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
+  font-size: 5.4cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #1c1c1c;
+}
+
+.onerich-note .sn-mittens {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3cqw;
+}
+
+.onerich-note .sn-mitten {
+  display: block;
+  width: 3.9cqw;
+  height: auto;
+  transform-origin: 50% 90%;
+  animation: sn-wave 2.8s ease-in-out infinite;
+}
+
+.onerich-note .sn-mitten-b {
+  margin-top: -1.9cqw;
+  animation: sn-wave-b 2.8s ease-in-out 0.3s infinite;
+}
+
+@keyframes sn-wave {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+@keyframes sn-wave-b {
+  0%, 100% { transform: scaleX(-1) rotate(4deg); }
+  50% { transform: scaleX(-1) rotate(12deg); }
+}
+
+.onerich-note .sn-text {
+  font-family: "Kalam", "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  font-size: 1.62cqw;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #1c1c1c;
+}
+
+.onerich-note.is-in .sn-blob,
+.onerich-note.is-in .sn-panel-svg,
+.onerich-note.is-in .sn-photo {
+  opacity: 1;
+}
+
+.onerich-note.is-in .sn-blob,
+.onerich-note.is-in .sn-photo {
+  transform: none;
+}
+
+.onerich-note .sn-photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #f4f6fb, #cdd8ec);
+}
+
+.onerich-note .sn-photo-empty svg {
+  width: 8cqw;
+  height: 8cqw;
+  fill: none;
+  stroke: #6b7fa6;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Small screens: photo on top, note below ---------- */
+
+@media (max-width: 980px) {
+  section.onerich-note {
+    padding: 32px 0 44px;
+  }
+
+  .onerich-note .sn-container {
+    width: calc(100% - 32px);
+    max-width: 520px;
+  }
+
+  .onerich-note .sn-stage {
+    aspect-ratio: auto;
+    container-type: normal;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .onerich-note .sn-blob,
+  .onerich-note .sn-panel-svg {
+    display: none;
+  }
+
+  .onerich-note .sn-photo {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 62%;
+    max-width: 300px;
+    height: 290px;
+    margin: 0 auto -56px;
+    filter: drop-shadow(-10px 12px 16px rgba(0, 0, 0, 0.28));
+  }
+
+  .onerich-note .sn-photo-clip {
+    border-radius: 0 90px 20px 20px;
+  }
+
+  .onerich-note .sn-photo-clip img,
+  .onerich-note .sn-photo-empty {
+    width: 150%;
+  }
+
+  .onerich-note .sn-content {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    padding: 70px 22px 30px;
+    border-radius: 36px 90px 50px 36px;
+    background: #fddd5b;
+  }
+
+  .onerich-note .sn-title {
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 38px;
+  }
+
+  .onerich-note .sn-mitten {
+    width: 30px;
+  }
+
+  .onerich-note .sn-mitten-b {
+    margin-top: -14px;
+  }
+
+  .onerich-note .sn-text {
+    font-size: 16px;
+  }
+
+  .onerich-note .sn-photo-empty svg {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onerich-note *,
+  .onerich-note *::before {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ===== Curved start of the Reviews section =====
+   White wave at the top (same white as the end of the About section),
+   so the blue area starts with a curve. Bigger height = deeper curve. */
+section.onerich-reviews {
+  padding-top: 210px;
+}
+
+section.onerich-reviews::before {
+  position: absolute;
+  z-index: 5;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 160px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%20120'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23fff'%20d='M0%200%20L1440%200%20L1440%2056%20C1260%2098%201060%20118%20860%2092%20C660%2066%20480%2020%20290%2036%20C170%2048%2080%2078%200%2066%20Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  content: '';
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  section.onerich-reviews { padding-top: 150px; }
+  section.onerich-reviews::before { height: 120px; }
+}
+
+@media (max-width: 560px) {
+  section.onerich-reviews { padding-top: 120px; }
+  section.onerich-reviews::before { height: 90px; }
+}
+/* ===== Promo banner after the reviews (photo band, wavy navy edges) =====
+   Background photo: public/rusk-bg.webp  (shown as /rusk-bg.webp) */
+
+section.onerich-promo {
+  --navy: #061528;
+  --gold: #d9b25a;
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 40px 0 150px;
+  overflow: hidden;
+  background: var(--navy);
+  color: #ffffff;
+  text-align: left;
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* same white curve as the end of the About section */
+section.onerich-promo::after {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 110px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%20120'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23fff'%20d='M0%2056%20C180%2094%20360%20116%20560%2088%20C760%2060%20940%2018%201150%2038%20C1270%2050%201360%2074%201440%2065%20L1440%20120%20L0%20120%20Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  content: '';
+  pointer-events: none;
+}
+
+.onerich-promo *,
+.onerich-promo *::before,
+.onerich-promo *::after {
+  box-sizing: border-box;
+}
+
+.onerich-promo h2,
+.onerich-promo p {
+  margin: 0;
+  padding: 0;
+}
+
+.onerich-promo .op-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(420px, 36vw, 560px);
+  padding: 120px 0;
+  background-color: #0b2243;
+  background-image:
+    linear-gradient(90deg, rgba(6, 21, 40, 0.94) 0%, rgba(6, 21, 40, 0.78) 38%, rgba(6, 21, 40, 0.15) 75%),
+    url("/rusk-bg.webp");
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+}
+
+.onerich-promo .op-wave {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  width: 100%;
+  height: clamp(50px, 6vw, 90px);
+  pointer-events: none;
+}
+
+.onerich-promo .op-wave-top { top: -1px; }
+.onerich-promo .op-wave-bottom { bottom: -1px; }
+
+.onerich-promo .op-fill { fill: var(--navy); }
+
+.onerich-promo .op-line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.onerich-promo .op-line-2 {
+  stroke-width: 1.2;
+  opacity: 0.45;
+}
+
+.onerich-promo .op-container {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.onerich-promo .op-content {
+  max-width: 600px;
+}
+
+.onerich-promo .op-title {
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.onerich-promo .op-title em {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+}
+
+.onerich-promo .op-text {
+  max-width: 460px;
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #c4cedd;
+}
+
+.onerich-promo .op-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #172131;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.onerich-promo .op-btn:hover {
+  background: #f1c778;
+  transform: translateY(-2px);
+}
+
+.onerich-promo .op-btn:focus-visible {
+  outline: 3px solid #f1c778;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  section.onerich-promo { padding-bottom: 110px; }
+  section.onerich-promo::after { height: 80px; }
+
+  .onerich-promo .op-band {
+    min-height: 400px;
+    padding: 90px 0;
+    background-image:
+      linear-gradient(180deg, rgba(6, 21, 40, 0.88) 0%, rgba(6, 21, 40, 0.7) 100%),
+      url("/rusk-bg.webp");
+    background-position: center, 70% center;
+  }
+}
+
+@media (max-width: 560px) {
+  section.onerich-promo { padding-bottom: 90px; }
+  section.onerich-promo::after { height: 60px; }
+  .onerich-promo .op-container { width: calc(100% - 32px); }
+  .onerich-promo .op-text { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onerich-promo .op-btn { transition-duration: 0.01ms !important; }
+}
+
+/* Match the About section's navy, warm gold and cream palette. */
+section.onerich-reviews {
+  --gold: #d7ad52;
+  --gold-soft: rgba(215, 173, 82, 0.4);
+  --navy-card: rgba(7, 22, 38, 0.84);
+  --line: rgba(255, 248, 236, 0.14);
+  --muted: rgba(255, 248, 236, 0.72);
+  color: #fff8ec;
+  background-color: #071626;
+  background-image:
+    radial-gradient(ellipse at 85% 15%, rgba(215, 173, 82, 0.12), transparent 42%),
+    radial-gradient(ellipse at 5% 95%, rgba(215, 173, 82, 0.07), transparent 45%),
+    linear-gradient(155deg, #071626 0%, #0c2032 55%, #071626 100%);
+}
+
+section.onerich-reviews::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23071626' d='M0 0 L1440 0 L1440 56 C1260 98 1060 118 860 92 C660 66 480 20 290 36 C170 48 80 78 0 66 Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+.onerich-reviews .or-glow-l,
+.onerich-reviews .or-glow-c {
+  background: #0c2032;
+}
+
+.onerich-reviews .or-glow-r {
+  background: #d7ad52;
+}
+
+.onerich-reviews .or-card-float:hover {
+  background: rgba(7, 22, 38, 0.96);
+}
+
+section.onerich-promo {
+  --navy: #071626;
+  --gold: #d7ad52;
+  background: #071626;
+}
+
+section.onerich-promo::after {
+  background: none;
+}
+
+.onerich-promo .op-band {
+  background-color: #071626;
+  background-image:
+    linear-gradient(90deg, rgba(7, 22, 38, 0.94) 0%, rgba(7, 22, 38, 0.78) 42%, rgba(7, 22, 38, 0.35) 100%),
+    url("/rusk-bg.webp");
+}
+
+.onerich-promo .op-title,
+.onerich-promo .op-text {
+  color: #fff8ec;
+}
+
+.onerich-promo .op-btn {
+  background: #d7ad52;
+  color: #172131;
+}
+
+section.onerich-note {
+  color: #fff8ec;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(215, 173, 82, 0.12), transparent 42%),
+    linear-gradient(155deg, #071626 0%, #0c2032 55%, #071626 100%);
+}
+
+.onerich-note .sn-blob {
+  background: rgba(215, 173, 82, 0.2);
+}
+
+.onerich-note .sn-panel-svg {
+  fill: #0c2032;
+}
+
+.onerich-note .sn-photo-clip,
+.onerich-note .sn-content {
+  background: #0c2032;
+}
+
+.onerich-note .sn-title,
+.onerich-note .sn-text {
+  color: #fff8ec;
+}
+
+.onerich-note .sn-photo-empty {
+  background: linear-gradient(160deg, #0c2032, #071626);
+}
+
+.onerich-note .sn-photo-empty svg {
+  stroke: #f1c778;
+}
+/* ===== One shared background: exactly the About section's background =====
+   Reviews, the photo banner and the note below all sit inside .onerich-flow,
+   so there is one continuous background and no colour seams between them. */
+.onerich-flow {
+  position: relative;
+  width: 100%;
+  background-color: #071626;
+  background-image:
+    radial-gradient(ellipse at 85% 15%, rgba(215, 173, 82, 0.12), transparent 42%),
+    radial-gradient(ellipse at 5% 95%, rgba(215, 173, 82, 0.07), transparent 45%),
+    linear-gradient(155deg, #071626 0%, #0c2032 55%, #071626 100%);
+}
+
+section.onerich-reviews,
+section.onerich-promo,
+section.onerich-note {
+  background: none;
+}
+
+/* the photo band's wavy edges are cut out (mask), so the shared background shows through */
+.onerich-promo .op-band {
+  --wave: clamp(50px, 6vw, 90px);
+  -webkit-mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C300 90 520 68 760 44 C1000 20 1200 80 1440 40 L1440 90 L0 90 Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L1440 0 L1440 50 C1200 10 1000 70 760 46 C520 22 300 0 0 40 Z'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C300 90 520 68 760 44 C1000 20 1200 80 1440 40 L1440 90 L0 90 Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L1440 0 L1440 50 C1200 10 1000 70 760 46 C520 22 300 0 0 40 Z'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  -webkit-mask-position: top, bottom, center;
+  mask-position: top, bottom, center;
+  -webkit-mask-size: 100% var(--wave), 100% var(--wave), 100% calc(100% - 2 * var(--wave) + 4px);
+  mask-size: 100% var(--wave), 100% var(--wave), 100% calc(100% - 2 * var(--wave) + 4px);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.onerich-promo .op-fill { display: none; }
+
+/* the old top curve was a flat navy shape; on the shared background it would show as a darker patch */
+
+
+/* ===== Same theme as the About section (fonts, colours, cards) ===== */
+section.onerich-reviews,
+section.onerich-promo,
+section.onerich-note {
+  --gold: #d7ad52;
+  --gold-light: #f1c778;
+  --gold-soft: rgba(215, 173, 82, 0.38);
+  --cream: #fff8ec;
+  --muted: rgba(255, 248, 236, 0.68);
+  --line: rgba(255, 248, 236, 0.14);
+  --f-sans: "Manrope", "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: var(--f-sans);
+  color: var(--cream);
+}
+
+/* remove the extra coloured glows (blue and gold blobs) */
+.onerich-reviews .or-glow { display: none; }
+
+/* label like "About Onerich" */
+.onerich-reviews .or-tag {
+  border: 1px solid rgba(215, 173, 82, 0.38);
+  background: rgba(215, 173, 82, 0.1);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.onerich-reviews .or-title {
+  font-family: var(--f-sans);
+  font-weight: 300;
+  color: var(--cream);
+}
+
+.onerich-reviews .or-title em {
+  font-family: var(--f-serif);
+  color: var(--gold-light);
+}
+
+.onerich-reviews .or-score strong { color: var(--cream); }
+.onerich-reviews .or-score span { color: var(--muted); }
+
+/* review cards = About feature cards */
+.onerich-reviews .or-card-float {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(255, 248, 236, 0.055), rgba(7, 22, 38, 0.82));
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.onerich-reviews .or-card-float:hover {
+  border-color: rgba(215, 173, 82, 0.5);
+  background: linear-gradient(160deg, rgba(255, 248, 236, 0.07), rgba(7, 22, 38, 0.86));
+}
+
+.onerich-reviews .or-avatar { background: var(--gold); }
+.onerich-reviews .or-avatar b { color: #172131; }
+
+.onerich-reviews .or-name { color: var(--cream); }
+.onerich-reviews .or-role { color: var(--gold-light); }
+.onerich-reviews .or-text { color: var(--muted); }
+.onerich-reviews .or-star.is-on { fill: var(--gold); }
+.onerich-reviews .or-star { fill: rgba(255, 248, 236, 0.18); }
+
+/* photo banner */
+.onerich-promo,
+.onerich-promo .op-title { font-family: var(--f-sans); }
+.onerich-promo .op-title em { color: var(--gold-light); }
+.onerich-promo .op-text { color: var(--muted); }
+.onerich-promo .op-btn { background: var(--gold); color: #172131; }
+.onerich-promo .op-btn:hover { background: var(--gold-light); }
+.onerich-promo .op-line { stroke: var(--gold); }
+
+/* note section */
+.onerich-note .sn-title { font-family: var(--f-serif); font-style: italic; text-transform: none; color: var(--cream); }
+.onerich-note .sn-text { font-family: var(--f-sans); color: var(--muted); }
+
+
+/* ===== Clean start: no wave, the navy continues from the Products section ===== */
+section.onerich-reviews::before { display: none; }
+section.onerich-reviews { padding-top: 110px; }
+
+/* ===== keep the "Customer reviews" label a normal size on every screen ===== */
+.onerich-reviews .or-tag {
+  padding: 8px 18px;
+  font-size: clamp(12px, 1.15vw, 16px);
+  line-height: 1.2;
+}
+
+/* ===== Milk splash start (matches the end of the About section) =====
+   The white of the Products section pours into the navy. */
+section.onerich-reviews {
+  --or-splash: clamp(90px, 13.9vw, 220px);
+  padding-top: calc(var(--or-splash) + 30px);
+}
+
+section.onerich-reviews::before {
+  position: absolute;
+  z-index: 5;
+  top: -1px;
+  right: 0;
+  left: 0;
+  display: block;
+  height: var(--or-splash);
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201440%20200'%20preserveAspectRatio='none'%3E%3Cpath%20fill='%23fff'%20d='M0%20138C25%20112%2055%20108%2080%20128S125%20168%20165%20160S215%20112%20255%20116S300%20158%20345%20156C385%20154%20395%20128%20425%20128C450%20128%20455%20146%20480%20142C515%20136%20530%20112%20530%2084C530%2070%20515%2064%20515%2050C515%2036%20527%2028%20539%2031C555%2035%20556%2052%20553%2068C550%2092%20560%20112%20580%20112C602%20112%20600%2078%20625%2074C650%2072%20650%20100%20668%20112C695%20130%20720%2096%20755%20100C790%20104%20790%20142%20830%20148C875%20154%20885%20118%20925%20112C955%20108%20965%20126%20990%20122C1020%20117%201015%2082%201042%2080C1070%2080%201062%20126%201095%20142C1135%20162%201175%20128%201215%20124C1260%20120%201275%20156%201320%20154C1375%20152%201390%2096%201440%2092V200H0Z'/%3E%3Cg%20fill='%23fff'%3E%3Ccircle%20cx='492'%20cy='88'%20r='11'/%3E%3Ccircle%20cx='578'%20cy='58'%20r='7'/%3E%3Ccircle%20cx='600'%20cy='32'%20r='4'/%3E%3Ccircle%20cx='692'%20cy='76'%20r='9'/%3E%3Ccircle%20cx='215'%20cy='92'%20r='7'/%3E%3Ccircle%20cx='1012'%20cy='48'%20r='8'/%3E%3Ccircle%20cx='1078'%20cy='62'%20r='5'/%3E%3Ccircle%20cx='1292'%20cy='112'%20r='6'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+  transform: scaleY(-1);
+}
+
+@media (max-width: 650px) {
+  section.onerich-reviews::before {
+    top: -3px;
+    background-size: 170% 100%;
+  }
+}
+
+
+.onerich-promo .op-band {
+  padding-bottom: calc(clamp(90px, 13.9vw, 220px) + 60px);
+}
