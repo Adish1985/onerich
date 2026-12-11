@@ -449,9 +449,12 @@ export default function BunScrollAnimation() {
     <section className="bun-scroll-section" ref={sectionRef}>
       <canvas ref={canvasRef} className="bun-scroll-canvas" />
 
-      {!loaded && !loadError && (
-        <div className="bun-loading">
-          <span>Preparing something fresh...</span>
+      {!loadError && (
+        <div
+          className={`bun-loading bun-loading-logo${loaded ? " is-loaded" : ""}`}
+          aria-hidden="true"
+        >
+          <img src="/logo.ico" alt="" />
         </div>
       )}
 

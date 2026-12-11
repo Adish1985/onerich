@@ -41,6 +41,56 @@
   letter-spacing: 3px;
 }
 
+.bun-loading-logo {
+  background: radial-gradient(ellipse at center, #211b13 0%, #100d0a 58%);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 800ms ease;
+}
+
+.bun-loading-logo::before {
+  position: absolute;
+  width: clamp(150px, 24vw, 230px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(241, 196, 119, 0.22);
+  border-right-color: #f1c477;
+  border-radius: 50%;
+  content: "";
+  animation: bun-logo-orbit 4s linear infinite;
+}
+
+.bun-loading-logo img {
+  width: clamp(90px, 15vw, 150px);
+  height: clamp(90px, 15vw, 150px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(241, 196, 119, 0.28));
+  animation: bun-logo-breathe 2.4s ease-in-out infinite;
+}
+
+.bun-loading-logo.is-loaded {
+  opacity: 0;
+}
+
+@keyframes bun-logo-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bun-logo-breathe {
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 36px rgba(241, 196, 119, 0.48));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bun-loading-logo::before,
+  .bun-loading-logo img {
+    animation: none;
+  }
+}
+
 /* =========================================
    TEXT LAYER
 ========================================= */
